@@ -2,17 +2,19 @@
 
 **Hackathon:** Open Agentic Web Challenge (Cognizant) · Devpost
 **Deadline:** 2027-01-11 16:00 UTC = **2027-01-12 (Tue) 01:00 KST**
-**Status:** live site deployed (2026-12-18) · Devpost draft to be filled · **video voice recording and final Submit are the entrant's steps**
+**Status:** **SUBMITTED to Devpost (2026-12-18 15:14 KST)** — https://devpost.com/software/one-trip-desk · live site deployed · 2-minute demo video (entrant's own voice) public on YouTube → https://youtu.be/v5BvYxGG7XE
 
 - Live site: **https://one-trip-desk-dodamy.netlify.app/**
 - Agent network URL: **https://one-trip-desk-dodamy.netlify.app/one_trip_desk**
 - Manifest: https://one-trip-desk-dodamy.netlify.app/agent-manifest.json
 - Network file: https://one-trip-desk-dodamy.netlify.app/one_trip_desk.network.json
 - Action bridge: https://one-trip-desk-dodamy.netlify.app/bridge/action-bridge.html
-- Source: local folder `projects/cognizant-hackathon/` (public repository not yet published — see §5)
+- Source: `projects/cognizant-hackathon/` · public repository **https://github.com/dodamyofficial/one-trip-desk**
 - Screenshots: `docs/screenshot-en.png`, `docs/screenshot-ko.png`
-- Demo video (silent guide, English captions): `docs/demo-guide-en.mp4` · captions `docs/demo-guide-en.srt`
+- Demo video (final, entrant's own voice, 1:55): **https://youtu.be/v5BvYxGG7XE** · `docs/demo-final-en.mp4` · captions `docs/demo-final-en.srt` · verification `evidence/demo-final-en-verification.md`
+- Demo video guide (silent, English captions): `docs/demo-guide-en.mp4` · captions `docs/demo-guide-en.srt`
 - Narration script + Korean pronunciation guide: `docs/DEMO-VIDEO.md`
+- Devpost project page: **https://devpost.com/software/one-trip-desk** (submitted 2026-12-18 15:14 KST)
 - Architecture: `docs/ARCHITECTURE.md`
 - Conformance evidence: `evidence/conformance-live-scripted-2026-12-18.txt`
 
@@ -53,7 +55,7 @@ JavaScript, HTML, CSS, JSON, Neuro SAN HOCON, Open Agentic Web MVP Profile 0.3, 
 ### Video demo URL
 
 ```
-<your public YouTube link — 2 minutes or less, your own voice, browser footage; record from docs/demo-guide-en.mp4>
+https://youtu.be/v5BvYxGG7XE
 ```
 
 ---
@@ -145,9 +147,10 @@ Both were captured from the live URL on 2026-12-18 after the final deploy. Devpo
 | Submission text, testing instructions | **Done** — this file, §1–§3 |
 | Architecture note | **Done** — `docs/ARCHITECTURE.md` |
 | 2-minute demo video — silent screen guide (English captions) | **Done** — `docs/demo-guide-en.mp4` (1:53) |
-| 2-minute demo video — **entrant's own voice** + YouTube upload | **Entrant's step** — script and Korean pronunciation guide in `docs/DEMO-VIDEO.md` |
-| Public source repository | **Optional, not done** — GitHub is not connected in this session; see note below |
-| Devpost final Submit | **Entrant's step** — before 2027-01-12 01:00 KST |
+| 2-minute demo video — **entrant's own voice** | **Done** — `docs/demo-final-en.mp4` (1:55.92, 1080p, 13.81 MiB, voice only, no music; two-pass check in `evidence/demo-final-en-verification.md`) |
+| YouTube upload (Public) | **Done** — https://youtu.be/v5BvYxGG7XE on **Dodamy Studio** (`UCcgRYyE4-XLnjA0DdKiFmag`), 2026-12-18 15:00 KST |
+| Public source repository | **Done** — https://github.com/dodamyofficial/one-trip-desk (public, MIT) |
+| Devpost final Submit | **Done** — https://devpost.com/software/one-trip-desk, submitted 2026-12-18 15:14 KST (editable until 2027-01-12 01:00 KST) |
 | Otari key test (P2) | **Not done** — would need the entrant's own Otari key in the settings panel |
 
 Note on source: the rules require the submission to be the entrant's original work and do not require a public repository; the hackathon's own wording encourages open source. `LICENSE` (MIT for the site, Apache-2.0 notice for `site/runtime/`) is in the folder ready to publish if the entrant wants to.
@@ -157,9 +160,8 @@ Note on source: the rules require the submission to be the entrant's original wo
 ## 6. Korean notes for the entrant (not for Devpost)
 
 - **지금 바로 되는 링크:** https://one-trip-desk-dodamy.netlify.app/ (영문 기본, `?lang=ko` 또는 헤더의 `한국어` 버튼으로 한국어)
-- **남은 본인 단계 2개**
-  1. `docs/DEMO-VIDEO.md`의 가이드 영상(`docs/demo-guide-en.mp4`)을 틀어 놓고, 같은 순서로 **본인 목소리**로 영어 대본을 읽어 녹음 → YouTube에 공개 업로드(제목/설명 예시는 DEMO-VIDEO.md에 있음). → Devpost "Video demo URL"에 링크.
-  2. Devpost에서 "Submit a project" → 이 문서 §1·§2·§3 붙여넣기 → 스크린샷 2장 업로드 → **최종 제출**(마감 2027-01-12 01:00 KST).
+- **제출 완료 (2026-12-18 15:14 KST).** Devpost 프로젝트 https://devpost.com/software/one-trip-desk · 데모 영상 https://youtu.be/v5BvYxGG7XE (Dodamy Studio 공개, 1:55) · GitHub https://github.com/dodamyofficial/one-trip-desk
+- **마감(2027-01-12 01:00 KST)까지는 Devpost에서 수정 가능** — 바꿀 것이 생기면 `Edit hackathon submission`으로 고치면 됩니다.
 - **꼭 지켜야 할 규칙:** 영상 2분 미만, 브라우저에서 실행되는 화면 포함, 해설은 **본인 육성**(AI 음성 금지), YouTube **공개**, 음악·타사 상표 미포함. 2026-12-18 규칙 페이지 재확인 기준 마감·상금·자격·AI 관련 조항 변동 없음(참가자 7,024명).
 - **0원 확인:** Netlify 무료 플랜(카드 등록 없음), 도메인 `*.netlify.app` 무료. 유료 기능(배지 제거 등)은 쓰지 않았습니다.
 - **알려진 한계(정직하게):** P2(실제 Otari 모델 호출)는 키가 없어 미검증. `.well-known/nsdeploy*.json`은 Netlify Drop이 숨김폴더를 올리지 않아 404이며, 스펙상 선택(conformance 무관)입니다.

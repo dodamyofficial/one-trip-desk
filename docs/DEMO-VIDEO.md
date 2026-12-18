@@ -8,9 +8,15 @@ Files:
 
 | File | What it is |
 | --- | --- |
+| `docs/demo-final-en.mp4` | **Final demo video — 1:55.92, 1920 × 1080, 25 fps, H.264 + AAC, 13.81 MiB, the entrant's own voice (no AI voice, no music), burned-in captions retimed to the voice.** Public: https://youtu.be/v5BvYxGG7XE |
+| `docs/demo-final-en.srt` | The 13 caption lines retimed to the final video (0 / 14.36 / 25.20 / 34.60 / 46.88 / 58.32 / 68.16 / 76.84 / 84.92 / 90.88 / 98.24 / 107.36 / 112.92 s) |
+| `tools/assemble_demo_voice.py` | Builds the final video from the voice recording + this guide: pauses ≥ 0.35 s → 0.15 s (36 cuts, 22.53 s removed), 1.10× tempo, −16.0 LUFS / TP −1.4 dBFS, channel balance +1.3/−1.3 dB, caption-line retiming |
+| `evidence/demo-final-en-verification.md` | Two-pass verification record (duration, loudness, clipping, transcript, caption sync, frame review, ending) |
 | `docs/demo-guide-en.mp4` | Silent screen-guide video, 1920 × 1080, 1:53, English captions burned in + a small cue label top-left. No audio track. |
 | `docs/demo-guide-en.srt` | The same captions as a subtitle file (YouTube captions / editing). |
 | `docs/screenshot-en.png`, `docs/screenshot-ko.png` | Still screenshots from the live site. |
+
+**Delivered 2026-12-18:** uploaded to YouTube as **Public** on the Dodamy Studio channel (`UCcgRYyE4-XLnjA0DdKiFmag`) at 15:00 KST → **https://youtu.be/v5BvYxGG7XE** (title, description and captions below; AI-use disclosure set to "No", YouTube auto-captions published). The Devpost project with this video URL was **submitted** at 15:14 KST → https://devpost.com/software/one-trip-desk.
 
 Live URL used in the video: **https://one-trip-desk-dodamy.netlify.app/** (recorded 2026-12-18, English interface).
 
@@ -119,10 +125,10 @@ Pick one; all give a valid submission.
 Recorded with headless Chromium (Playwright) at a 1920 × 1080 viewport with the page zoomed 1.5× (so the 1040 px layout fills the 1080p frame) → 1920 × 1080 MP4 (H.264, 25 fps, 1:53), 2026-12-18, from the live URL. The recording script is `tools/record_demo_guide.py`; the subtitle source is `docs/demo-guide-en.ass`.
 Frames checked visually: no broken layout, no placeholder text, captions legible; captions were made from the same narration text as above and burned with libass.
 
-Final checklist before pressing Submit on Devpost:
+Final checklist before pressing Submit on Devpost (all done — submitted 2026-12-18 15:14 KST):
 
-- [ ] YouTube link is **Public** and the video is under 2:00
-- [ ] The voice is the entrant's own (not TTS/AI)
-- [ ] Video shows the live site running in a browser
-- [ ] Devpost fields from `SUBMISSION.md` §1–§3 pasted, screenshots uploaded
-- [ ] Submit before **2027-01-12 01:00 KST**
+- [x] YouTube link is **Public** and the video is under 2:00 — https://youtu.be/v5BvYxGG7XE (1:55.92)
+- [x] The voice is the entrant's own (not TTS/AI)
+- [x] Video shows the live site running in a browser
+- [x] Devpost fields from `SUBMISSION.md` §1–§3 pasted, screenshots uploaded
+- [x] Submitted before **2027-01-12 01:00 KST** — https://devpost.com/software/one-trip-desk

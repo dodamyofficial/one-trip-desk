@@ -7,8 +7,10 @@ what to say at the window — with a Korean read-aloud button.
 
 - **Live site (deployed 2026-12-18, Netlify free tier):** <https://one-trip-desk-dodamy.netlify.app/>
   (add `?lang=ko` for the Korean interface; agent network: <https://one-trip-desk-dodamy.netlify.app/one_trip_desk>)
+- **Devpost project (submitted 2026-12-18):** <https://devpost.com/software/one-trip-desk>
+- **2-minute demo video (entrant's own voice, public on YouTube, 1:55):** <https://youtu.be/v5BvYxGG7XE>
 - **Site (deploy this folder):** `site/`
-- **Submission draft:** [SUBMISSION.md](SUBMISSION.md) · **Architecture:** [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
+- **Submission:** [SUBMISSION.md](SUBMISSION.md) · **Architecture:** [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
   · **Demo video script & Korean pronunciation guide:** [docs/DEMO-VIDEO.md](docs/DEMO-VIDEO.md)
 - **Spec conformance:** full Stage‑1 check passes on the live URL (files **and** page; P2 real-model call skipped). See
   [Verification](#verification).
@@ -84,8 +86,10 @@ node <agentic-web>/skills/agentify-website/scripts/build_network.mjs \
 | `SUBMISSION.md` | Final Devpost form copy (live URLs filled in) + what is done and what is left |
 | `docs/ARCHITECTURE.md` | Architecture: files, planner, agents, actions, bridge, privacy, verification |
 | `docs/DEMO-VIDEO.md` | 7-beat shot list, English narration, Korean pronunciation guide, YouTube details |
+| `docs/demo-final-en.mp4` / `.srt` | Final 2-minute demo (1:55.92, 1080p, entrant's own voice, no music) and its retimed subtitle file — video is git-ignored and on YouTube |
 | `docs/demo-guide-en.mp4` / `.srt` | Silent screen-guide video (1:53, 1080p, English captions) and its subtitle file |
-| `evidence/` | Live conformance check output |
+| `tools/assemble_demo_voice.py` | Rebuilds the final demo from the voice recording: pause clean-up, 1.10× tempo, loudness, caption-line retiming, mux |
+| `evidence/` | Live conformance check output, final-video verification, screenshots of the YouTube and Devpost submission |
 
 ## Actions
 
