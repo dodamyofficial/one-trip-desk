@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "one_trip_desk",
+      "front_man": "one_trip_clerk",
+      "aliases": [
+        "one_trip_desk",
+        "one_trip_clerk"
+      ],
+      "url": "one_trip_desk"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

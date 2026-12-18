@@ -1,0 +1,64 @@
+1
+00:00:00,000 --> 00:00:11,000
+In Korea, the papers for a life event live at three counters
+and three websites: a residents register copy, a family certificate,
+a seal certificate, a building register.
+
+2
+00:00:11,000 --> 00:00:23,000
+The fees differ. A relative can collect some, but not apply online.
+One, only you can collect. So people lose a morning, and bring the wrong paper.
+
+3
+00:00:23,000 --> 00:00:33,000
+This is One Trip Desk. I pick what I am doing:
+moving home ticks three certificates, and the plan appears.
+
+4
+00:00:33,000 --> 00:00:44,000
+Two can be issued online tonight, for free. One needs the community centre:
+six hundred won, one visit. It saves a visit and nine hundred won.
+
+5
+00:00:44,000 --> 00:00:54,000
+Every number comes from a table with a source on every row:
+Government24, the family register system, Hometax, city fee pages.
+
+6
+00:00:54,000 --> 00:01:03,000
+And the page says the day it was checked. The arithmetic is code, not a model.
+The extra steps are listed too.
+
+7
+00:01:03,000 --> 00:01:12,000
+If someone goes for me, the online portals stop being an option,
+so those papers move to the counter.
+
+8
+00:01:12,000 --> 00:01:20,000
+And a signature confirmation, which only I can apply for,
+comes back as a blocker, not counted in the trip.
+
+9
+00:01:20,000 --> 00:01:28,000
+Here is what to say at the window.
+The fee in the sentence is the fee in the plan.
+
+10
+00:01:28,000 --> 00:01:35,000
+Press Read aloud, and the browser reads it in Korean.
+That helps when small print is hard.
+
+11
+00:01:35,000 --> 00:01:43,000
+The assistant uses the visitor's own model key and the same page actions,
+so it cannot invent a fee.
+
+12
+00:01:43,000 --> 00:01:49,000
+Other agent sites call its three public reads through the action bridge.
+
+13
+00:01:49,000 --> 00:01:53,000
+One trip, not four. Thank you.
+

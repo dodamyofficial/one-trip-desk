@@ -1,0 +1,86 @@
+{
+  "brand": "One Trip Desk",
+  "networks": [
+    {
+      "name": "one_trip_desk",
+      "front_man": "one_trip_clerk",
+      "hocon": "./one_trip_desk.network.json",
+      "description": "Tell me what you need to do — moving, a lease, family papers, a business — and I will tick the right Korean certificates, plan the fewest counter visits and write what to say at the window.",
+      "tags": [
+        "agentified-website",
+        "public-service",
+        "korea",
+        "accessibility",
+        "social-good"
+      ],
+      "sample_queries": [
+        "I'm moving to a new flat next month. What certificates do I need, and which can I do online?",
+        "How much does a seal certificate cost, and can my sister collect it for me?",
+        "Write down what I should say at the 주민센터 window, in Korean.",
+        "I'm starting a small business: business registration and tax certificates.",
+        "Can you file the application for me and pay the fee?",
+        "What is the waiting time at the district office tomorrow?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "This site calls no other agent site. It shares three public reads through its action bridge."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "one_trip_desk",
+    "front_man": "one_trip_clerk",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#14514a"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "one_trip_desk",
+        "front_man": "one_trip_clerk",
+        "aliases": [
+          "one_trip_desk",
+          "one_trip_clerk"
+        ],
+        "url": "one_trip_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_desk_state",
+      "set_needs",
+      "lookup_document",
+      "plan_documents",
+      "get_counter_script",
+      "lock_plan"
+    ]
+  }
+}

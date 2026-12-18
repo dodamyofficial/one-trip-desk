@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "one_trip_desk",
+  "front_man": "one_trip_clerk",
+  "available": false,
+  "reason": "This is a static bundle; a public MCP facade requires an application host."
+}

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>One Trip Desk · 한 번에 민원 데스크</title>
+  <meta name="description" content="Plan the fewest counter visits for Korean certificates: which ones you can issue online tonight, which office the rest need, what they cost, and what to say at the window.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">한</span>
+        <span class="brand-text">
+          <strong>One Trip Desk</strong>
+          <span class="muted" data-ko="한 번에 민원 데스크" data-en="Korean certificate planner">한 번에 민원 데스크</span>
+        </span>
+      </div>
+      <nav class="header-links">
+        <a href="#plan-section" data-ko="계획" data-en="Plan">Plan</a>
+        <a href="#script-section" data-ko="창구 안내" data-en="Script">Script</a>
+        <a href="#assistant" data-ko="물어보기" data-en="Ask the desk">Ask the desk</a>
+        <button id="lang-toggle" class="ghost" type="button">한국어</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <p class="eyebrow" data-ko="서류 · 한국 · 2026년 수수료 기준" data-en="Certificates · Korea · 2026 fee table">Certificates · Korea · 2026 fee table</p>
+        <h1 data-ko="네 번 대신, 한 번에." data-en="One trip, not four.">One trip, not four.</h1>
+        <p class="lede" data-ko="필요한 서류를 고르세요. 오늘 온라인으로 끝낼 수 있는 것, 창구에 가야 하는 것, 드는 비용, 그리고 창구에서 할 말까지 이 데스크가 계산합니다. 한국어 문장은 소리 내어 읽을 수도 있습니다." data-en="Pick the certificates you need. This desk works out which ones you can issue online tonight, which office the rest belong to, what the trip costs, and the words to say at the window — in Korean, with a read-aloud button.">
+          Pick the certificates you need. This desk works out which ones you can issue online
+          tonight, which office the rest belong to, what the trip costs, and the words to say
+          at the window — in Korean, with a read-aloud button.
+        </p>
+        <p class="muted small" data-ko="공개 정보만 씁니다. 수수료와 규칙은 2026-12-16에 공식 페이지에서 확인했습니다. 이 페이지는 아무것도 저장하거나 보내지 않습니다. 공식 서비스가 아닌 시연용 데스크입니다." data-en="Public information only: fees and rules were read on official pages on 2026-12-16. Nothing you type is stored or sent by this page. This is a demo desk, not an official service.">
+          Public information only: fees and rules were read on official pages on 2026-12-16.
+          Nothing you type is stored or sent by this page. This is a demo desk, not an official service.
+        </p>
+      </div>
+    </section>
+
+    <section class="wrap step" aria-labelledby="step1">
+      <h2 id="step1"><span class="num">1</span> <span data-ko="무엇을 하시나요?" data-en="What are you doing?">What are you doing?</span></h2>
+      <p class="muted" data-ko="생활 사건을 고르면 보통 필요한 서류가 목록에 담깁니다. 아래에서 바꿀 수 있습니다." data-en="A life event puts the usual certificates on the list. You can change them below.">A life event puts the usual certificates on the list. You can change them below.</p>
+      <div id="event-list" class="chips"></div>
+    </section>
+
+    <section class="wrap step" aria-labelledby="step2">
+      <h2 id="step2"><span class="num">2</span> <span data-ko="누가 가나요?" data-en="Who is going?">Who is going?</span></h2>
+      <div id="mode-group" class="segmented" role="group" aria-label="Who is going">
+        <button id="mode-self" class="segment" type="button" aria-pressed="true">I am going myself</button>
+        <button id="mode-proxy" class="segment" type="button" aria-pressed="false">Someone is going for me</button>
+      </div>
+      <p class="muted small" data-ko="대리인은 온라인 발급을 대신할 수 없어서, 그 서류는 창구 방문으로 옮겨집니다. 본인만 받을 수 있는 서류는 방문 횟수에 넣지 않고 따로 알려 드립니다." data-en="A deputy cannot use the online portals for you, so those certificates move to the counter. A certificate only the person can collect is shown as a blocker, never counted in the trip.">
+        A deputy cannot use the online portals for you, so those certificates move to the counter.
+        A certificate only the person can collect is shown as a blocker, never counted in the trip.
+      </p>
+    </section>
+
+    <section class="wrap step" aria-labelledby="step3">
+      <h2 id="step3"><span class="num">3</span> <span data-ko="서류 고르기" data-en="Pick the certificates">Pick the certificates</span></h2>
+      <p class="muted small" data-ko="이사 예시로 시작합니다. 원하는 대로 바꾸세요." data-en="It starts with the moving-home example so you can see a plan straight away. Change any tick.">It starts with the moving-home example so you can see a plan straight away. Change any tick.</p>
+      <div id="doc-list" class="docs" aria-label="Certificates"></div>
+    </section>
+
+    <section id="plan-section" class="wrap step" aria-labelledby="plan-heading">
+      <div class="plan-head">
+        <h2 id="plan-heading"><span class="num">4</span> <span data-ko="방문 계획" data-en="Your visit plan">Your visit plan</span></h2>
+        <p id="plan-summary" class="summary" role="status" aria-live="polite"></p>
+      </div>
+      <div id="plan" class="plan"></div>
+      <p id="plan-badge" class="badge" hidden></p>
+      <div class="actions">
+        <button id="lock-plan" class="primary" type="button" data-ko="이 계획으로 확정" data-en="Lock this plan">Lock this plan</button>
+        <button id="clear-plan" class="ghost" type="button" data-ko="처음부터" data-en="Start again">Start again</button>
+      </div>
+    </section>
+
+    <section id="script-section" class="wrap step" aria-labelledby="script-heading">
+      <h2 id="script-heading"><span class="num">5</span> <span data-ko="창구에서 할 말" data-en="What to say at the window">What to say at the window</span></h2>
+      <p class="muted" data-ko="문장 속 숫자는 모두 위 계획에서 계산한 값입니다. 모델이 지어낸 숫자가 아닙니다." data-en="Every number in these sentences comes from the plan above, not from a model.">Every number in these sentences comes from the plan above, not from a model.</p>
+      <div class="script-actions">
+        <button id="read-aloud" class="ghost" type="button" hidden data-ko="소리 내어 읽기" data-en="Read aloud">Read aloud</button>
+      </div>
+      <div id="script" class="script"></div>
+    </section>
+
+    <section class="wrap step about" aria-labelledby="about-heading">
+      <h2 id="about-heading" data-ko="왜 만들었나" data-en="Why this exists">Why this exists</h2>
+      <p data-ko="한국의 증명서는 세 곳의 창구와 세 곳의 웹사이트에 흩어져 있습니다. 사람들은 번호표를 기다리다, 몰랐던 서류 때문에, 또는 가족이 대신 신청할 수 없는 포털 때문에 오전을 통째로 잃곤 합니다. 이 데스크는 한 가지를 좁고 확실하게 합니다. 서류·창구·수수료를 한자리에 모으고, 가장 짧은 방문 계획을 코드로 계산합니다. 표의 모든 줄에는 출처가 있습니다." data-en="Korean certificates live at three different counters and on three different websites. People routinely lose a morning to a queue, a document they did not know they needed, or a portal that will not let a family member apply on their behalf. The desk does one narrow thing well: it puts the certificates, the offices and the fees in one place and works out the shortest visit plan, in code, from a table with a source on every row.">
+        Korean certificates live at three different counters and on three different websites.
+        People routinely lose a morning to a queue, a document they did not know they needed, or a
+        portal that will not let a family member apply on their behalf. The desk does one narrow
+        thing well: it puts the certificates, the offices and the fees in one place and works out
+        the shortest visit plan, in code, from a table with a source on every row.
+      </p>
+      <p class="muted small" data-ko="자료: 정부24, 대법원 전자가족관계등록시스템, 홈택스, 그리고 지자체 수수료 안내(김포·남양주·군산·단양·수원·종로). 전체 목록은 data/catalog.js에 있습니다. 수수료와 규칙은 바뀔 수 있고, 최종 판단은 발급 기관이 합니다." data-en="Data: Government24, the Supreme Court's family register system, Hometax, and municipal fee tables (김포·남양주·군산·단양·수원·종로). Full list in data/catalog.js. Fees and rules change: the issuing office has the last word.">
+        Data: Government24, the Supreme Court's family register system, Hometax, and municipal fee
+        tables (김포·남양주·군산·단양·수원·종로). Full list in <code>data/catalog.js</code>.
+        Fees and rules change: the issuing office has the last word.
+      </p>
+    </section>
+
+    <section id="assistant" class="wrap assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading" data-ko="원 트립 데스크에 물어보기" data-en="Ask One Trip Desk">Ask One Trip Desk</h2>
+      <p data-ko="한국어로도 영어로도 물어보세요. “다음 달 이사하는데 뭐가 필요해?”, “이 중에 온라인으로 되는 건?”, “주민센터에서 할 말 적어 줘.” 도우미는 이 페이지의 표를 읽고 같은 계산을 하므로, 수수료를 지어낼 수 없습니다." data-en="Ask in Korean or English: “I'm moving next month, what do I need?”, “Which of these can I do online?”, “Write down what I should say at 주민센터.” The assistant reads this page's own table and runs the same plan, so it cannot invent a fee.">
+        Ask in Korean or English: “I'm moving next month, what do I need?”, “Which of these can
+        I do online?”, “Write down what I should say at 주민센터.” The assistant reads this page's
+        own table and runs the same plan, so it cannot invent a fee.
+      </p>
+      <p class="assistant-note" data-ko="보내는 메시지와 도우미가 읽는 페이지 자료는 아래 설정에서 고른 LLM 제공자에게 전송됩니다. 이 페이지는 개인 정보를 저장하지 않으며, 되돌릴 수 없는 일은 실행 전에 확인을 받습니다." data-en="Your messages, and the page data the assistant reads, go to the LLM provider you choose in the settings below. This page stores no personal detail, and you confirm anything that cannot be undone before it happens.">
+        Your messages, and the page data the assistant reads, go to the LLM provider you choose in
+        the settings below. This page stores no personal detail, and you confirm anything that
+        cannot be undone before it happens.
+      </p>
+      <p id="assistant-status" role="status" data-ko="도우미를 연결하는 중… 이 문장이 그대로 남으면 도우미를 불러오지 못한 것입니다. 페이지는 그대로 쓸 수 있습니다." data-en="Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.">
+        Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.
+      </p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p data-ko="원 트립 데스크 — Open Agentic Web 최소 사양(NSDeploy 런타임)에 맞춰 만든 공개 에이전트 사이트입니다." data-en="One Trip Desk — an open agentic website built to the Open Agentic Web MVP specification (NSDeploy runtime).">One Trip Desk — an open agentic website built to the Open Agentic Web MVP specification (NSDeploy runtime).</p>
+      <p class="muted small">
+        <a href="agent-manifest.json">agent-manifest.json</a> ·
+        <a href="one_trip_desk.network.json">one_trip_desk.network.json</a> ·
+        <a href="bridge/action-bridge.html">action bridge</a> ·
+        <span data-ko="공개 정보, 2026-12-16 확인. 공식 안내가 아닙니다." data-en="Public information, checked on 2026-12-16. Not official advice.">Public information, checked on 2026-12-16. Not official advice.</span>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

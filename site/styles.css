@@ -1,0 +1,350 @@
+/* One Trip Desk — page styles.
+   A calm public-service look: one accent colour, generous type, and readable at 320px. */
+:root {
+  --ink: #17211f;
+  --muted: #5b6b67;
+  --line: #dfe6e3;
+  --paper: #fbfaf7;
+  --card: #ffffff;
+  --accent: #14514a;
+  --accent-soft: #e6f0ed;
+  --warn: #8a4b12;
+  --warn-soft: #fdf1e3;
+  --radius: 14px;
+  --shadow: 0 1px 2px rgba(23, 33, 31, 0.06), 0 8px 24px rgba(23, 33, 31, 0.04);
+  font-family: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 17px;
+  line-height: 1.65;
+  -webkit-text-size-adjust: 100%;
+}
+
+.wrap {
+  width: min(1040px, calc(100% - 40px));
+  margin: 0 auto;
+}
+
+a { color: var(--accent); }
+
+h1, h2, h3, h4 { line-height: 1.25; letter-spacing: -0.01em; }
+h1 { font-size: clamp(2rem, 5vw, 3.1rem); margin: 8px 0 12px; }
+h2 { font-size: clamp(1.3rem, 3vw, 1.7rem); margin: 0 0 10px; }
+h3 { font-size: 1.02rem; margin: 22px 0 8px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+h4 { font-size: 1.02rem; margin: 0 0 4px; }
+
+p { margin: 0 0 12px; }
+.muted { color: var(--muted); }
+.small { font-size: 0.86rem; }
+
+/* Header */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(251, 250, 247, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  flex-wrap: wrap;
+}
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+}
+.brand-text { display: flex; flex-direction: column; line-height: 1.2; }
+.brand-text strong { font-size: 1rem; }
+.brand-text .muted { font-size: 0.8rem; }
+.header-links { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.header-links a { color: var(--ink); text-decoration: none; font-size: 0.92rem; }
+.header-links a:hover { color: var(--accent); }
+
+/* Buttons */
+button { font: inherit; cursor: pointer; }
+.ghost {
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 7px 14px;
+  color: var(--ink);
+}
+.ghost:hover { border-color: var(--accent); color: var(--accent); }
+.primary {
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  padding: 10px 20px;
+  color: #fff;
+  font-weight: 600;
+}
+.primary:hover { background: #0f3f39; }
+
+/* Hero */
+.hero {
+  padding: 56px 0 28px;
+  border-bottom: 1px solid var(--line);
+  background:
+    radial-gradient(1000px 320px at 90% -10%, var(--accent-soft), transparent 70%),
+    var(--paper);
+}
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.76rem;
+  color: var(--accent);
+  margin: 0 0 4px;
+  font-weight: 600;
+}
+.lede { font-size: clamp(1.02rem, 2.2vw, 1.2rem); max-width: 62ch; }
+
+/* Steps */
+.step { padding: 36px 0; border-bottom: 1px solid var(--line); }
+.num {
+  display: inline-grid;
+  place-items: center;
+  width: 1.7em;
+  height: 1.7em;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.8em;
+  font-weight: 700;
+  vertical-align: 2px;
+}
+
+/* Event chips */
+.chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.chip {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 9px 16px;
+  box-shadow: var(--shadow);
+}
+.chip:hover { border-color: var(--accent); color: var(--accent); }
+
+/* Mode switch */
+.segmented {
+  display: inline-flex;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--card);
+  margin: 4px 0 10px;
+}
+.segment {
+  border: 0;
+  background: transparent;
+  padding: 10px 18px;
+  color: var(--ink);
+}
+.segment[aria-pressed="true"] { background: var(--accent); color: #fff; font-weight: 600; }
+
+/* Checklist */
+.docs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 10px;
+  margin-top: 8px;
+}
+.doc {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas: "box name" "box meta";
+  gap: 2px 10px;
+  align-items: start;
+  padding: 12px 14px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.doc:hover { border-color: var(--accent); }
+.doc input { grid-area: box; width: 18px; height: 18px; margin-top: 3px; accent-color: var(--accent); }
+.doc-name { grid-area: name; font-weight: 600; }
+.doc-meta { grid-area: meta; font-size: 0.84rem; color: var(--muted); }
+
+/* Plan */
+.plan-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.summary {
+  margin: 0;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-radius: 999px;
+  padding: 6px 16px;
+}
+.plan { margin-top: 8px; }
+.visit {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin: 10px 0;
+  box-shadow: var(--shadow);
+}
+.row { padding: 3px 0; border-bottom: 1px dashed var(--line); }
+.row:last-child { border-bottom: 0; }
+.row.warn { color: var(--warn); }
+.bring { margin: 10px 0 0; font-size: 0.9rem; background: var(--accent-soft); border-radius: 10px; padding: 8px 12px; }
+.total { font-weight: 700; font-size: 1.06rem; margin-top: 14px; }
+.badge {
+  display: inline-block;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 999px;
+  padding: 6px 16px;
+  font-size: 0.9rem;
+  margin: 4px 0 0;
+}
+.actions { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+
+/* Script */
+.script-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  margin: 10px 0;
+  box-shadow: var(--shadow);
+}
+.script-card ol { margin: 6px 0 10px; padding-left: 22px; }
+.script-card li { margin: 3px 0; }
+.script-card ul { margin: 0; padding-left: 22px; color: var(--muted); font-size: 0.93rem; }
+.before {
+  background: var(--warn-soft);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  margin-top: 12px;
+}
+.before ul { margin: 6px 0 0; padding-left: 22px; }
+.event-steps {
+  background: var(--accent-soft);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  margin-top: 12px;
+}
+.event-steps ul { margin: 6px 0 0; padding-left: 22px; }
+
+.about code { background: var(--accent-soft); padding: 1px 5px; border-radius: 5px; font-size: 0.88em; }
+
+/* Assistant */
+.assistant { margin-top: 0; padding-top: 36px; }
+.assistant-note { font-size: 0.88rem; color: var(--muted); }
+#assistant-status { font-size: 0.9rem; color: var(--muted); }
+
+#agent-app {
+  --ns-font: "Pretendard", "Apple SD Gothic Neo", system-ui, sans-serif;
+  --ns-bg: #ffffff;
+  --ns-fg: #17211f;
+  --ns-primary: #14514a;
+  --ns-accent: #14514a;
+  --ns-border: #dfe6e3;
+  --ns-panelbg: #ffffff;
+  --ns-msgbg: #f4f7f6;
+  --ns-muted: #5b6b67;
+  margin-top: 14px;
+}
+.assistant-panels {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  gap: 16px;
+  margin-top: 16px;
+}
+@media (max-width: 860px) {
+  .assistant-panels { grid-template-columns: minmax(0, 1fr); }
+}
+#agent-app.ns-composed-app [data-ns-slot="chat"] { height: 640px; }
+#agent-app .ns-chat { background: var(--ns-bg); }
+#agent-app input[type="checkbox"], #agent-app input[type="radio"] { width: auto; }
+#agent-app .ns-header { flex-wrap: wrap; }
+#agent-app .ns-settings-body label { margin: 4px 0; font-weight: 400; }
+#agent-app .ns-w-label { font-family: inherit; }
+#agent-app .ns-widget label { margin: 0; }
+#agent-app .ns-w-radio label, #agent-app .ns-w-multi label, #agent-app .ns-w-toggle { font-weight: 400; }
+#agent-app .ns-w-toggle { font-size: 13px; }
+#agent-app button { margin: 0; }
+#agent-app .ns-w-choice { color: var(--ns-fg); }
+#agent-app .ns-consent { background: #fffbeb; }
+#agent-app .ns-msgs:has(.ns-consent-actions) > .ns-turn-status { display: none; }
+#agent-app .ns-msg { overflow-wrap: break-word; }
+#agent-app .ns-consent-actions { flex-wrap: wrap; }
+#agent-app .ns-consent-actions button { white-space: nowrap; }
+
+/* site.js and the runtime add their dialogs to <body>, outside #agent-app. */
+.assistant-review, body > dialog {
+  border: 0;
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  max-width: 520px;
+  box-shadow: 0 20px 60px rgba(23, 33, 31, 0.25);
+  color: var(--ink);
+}
+body > dialog::backdrop { background: rgba(23, 33, 31, 0.35); }
+body > dialog h2 { margin: 0 0 12px; font-size: 1.2rem; }
+body > dialog dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 12px 0; }
+body > dialog dt { color: var(--muted); }
+body > dialog dd { margin: 0; font-weight: 600; }
+body > dialog details { margin: 10px 0; font-size: 0.85rem; color: var(--muted); }
+body > dialog pre { white-space: pre-wrap; word-break: break-word; }
+body > dialog button {
+  margin: 8px 8px 0 0;
+  border-radius: 999px;
+  padding: 9px 18px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+body > dialog button.assistant-decline { background: transparent; color: var(--ink); border-color: var(--line); }
+
+/* Footer */
+.site-footer {
+  padding: 28px 0 48px;
+  border-top: 1px solid var(--line);
+  font-size: 0.88rem;
+}
+.site-footer a { margin-right: 4px; }
+
+/* Print: the plan and the script only, so a visitor can take the page along. */
+@media print {
+  .site-header, .hero, .about, .assistant, .actions, #event-list, #doc-list, .site-footer, .segmented { display: none; }
+  body { background: #fff; font-size: 12pt; }
+  .step { border: 0; padding: 8px 0; }
+  .visit, .script-card { box-shadow: none; break-inside: avoid; }
+}
+
+/* A hidden element must stay hidden whatever its class says (the plan badge). */
+[hidden] { display: none !important; }
+.script-actions { margin: 0 0 8px; }
+
+/* A phone: keep the two mode buttons on one line and shorten their padding. */
+@media (max-width: 560px) {
+  body { font-size: 16px; }
+  .segment { padding: 9px 12px; font-size: 0.9rem; }
+  .header-links { gap: 10px; }
+  .summary { font-size: 0.9rem; }
+}
